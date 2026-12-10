@@ -31,16 +31,18 @@ export function moneyArchetype(plan: Decisions): Archetype {
 
 export const universes = [
   {key:'builder', name:'The Builder', accent:'#D5FF3F', description:'You give a little more to the life you’re building.', trade:'More goes towards your goal each month, leaving less room for other spending today.'},
-  {key:'balancer', name:'The Balancer', accent:'#B69CFF', description:'You make room for today and tomorrow.', trade:'You split the extra money between your goal and what you enjoy now.'},
-  {key:'free', name:'The Free Spirit', accent:'#FF7849', description:'You keep more room for whatever comes next.', trade:'You stick with your starting amount and keep the extra money available today.'},
+  {key:'balancer', name:'The Balancer', accent:'#B69CFF', description:'You make room for today and tomorrow.', trade:'You choose an amount in the middle, keeping some of that money free for today.'},
+  {key:'free', name:'The Free Spirit', accent:'#FF7849', description:'You keep more room for whatever comes next.', trade:'You put a smaller amount towards your goal and keep more available for today.'},
 ] as const;
 
 export type Universe = typeof universes[number]['key'];
 
 export function exploreFutures(plan: Decisions) {
-  const extra = [plan.extra, Math.floor(Math.round(plan.extra * 100) / 2) / 100, 0];
+  const ceiling = Math.round((plan.monthly + plan.extra) * 100);
+  const floor = plan.extra > 0 ? Math.round(plan.monthly * 100) : Math.floor(ceiling / 2);
+  const contributions = [ceiling, Math.floor((ceiling + floor) / 2), floor];
   return universes.map((universe, index) => {
-    const scenario = {...plan, extra: extra[index]};
+    const scenario = {...plan, monthly: contributions[index] / 100, extra: 0};
     const result = calculate(scenario);
     const cannotPay = plan.event === 'pause' && result.chosenMonthly === 0;
     return {

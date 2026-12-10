@@ -26,7 +26,7 @@
 ## What Cresco calculates
 
 - The original plan uses the starting monthly amount. The chosen plan adds the amount the user confirmed and applies the $600 surprise at the start. Contributions go in at the end of each month. A pause first covers the bill and puts any leftover money towards the goal in the same month.
-- The Builder puts all of the extra amount towards the goal, the Balancer puts half towards it rounded down to the cent, and the Free Spirit keeps the starting amount. All use the same bill decision. A future with no money to redirect shows that the bill is uncovered.
+- The Builder uses the full confirmed monthly amount. The Free Spirit uses the starting monthly amount or explores half of it when the user chose no extra savings. The Balancer uses the midpoint between the two, rounded down to the cent. All use the same bill decision. A future with no money to redirect shows that the bill is uncovered.
 - Freedom converts a hypothetical annual return into an equivalent monthly rate. Home and Explorer use savings alone. Results are in Canadian dollars and exclude taxes, fees and inflation.
 - Choices earn points for related archetypes. Path, time frame, monthly move and how the user handles the bill all count. Ties follow the fixed order in [the scoring code](lib/multiverse.ts). The result is a playful reflection.
 

@@ -57,6 +57,7 @@ test('universe amounts stay within the confirmed monthly amount', () => {
   const futures = exploreFutures({...example,extra:51.01});
   assert.deepEqual(futures.map(item => item.chosenMonthly),[251.01,225.5,200]);
   assert.deepEqual(futures.map(item => item.payoffMonths),[3,3,3]);
+  assert.deepEqual(exploreFutures({...example,extra:0}).map(item => item.chosenMonthly),[200,150,100]);
   const lower = exploreFutures({...example,monthly:0,extra:0.01});
   assert.deepEqual(lower.map(item => item.cannotPay),[false,true,true]);
 });

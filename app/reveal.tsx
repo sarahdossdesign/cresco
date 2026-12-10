@@ -146,12 +146,12 @@ export function Reveal({plan,onEdit,onAssumption,children}: {
               <span>{cad.format(future.chosenMonthly)} / month</span>
               <strong>{future.cannotPay ? 'Bill uncovered' : future.kind === 'portfolio' ? <Counter key={future.chosen.balance} value={future.chosen.balance}/> : months(future.chosen)}</strong>
             </div>
-            <p>{plan.extra === 0 ? 'You chose the same monthly amount across all three futures.' : future.trade}</p>
+            <p>{plan.monthly + plan.extra === 0 ? 'With $0 available each month, all three futures start with the same amount.' : future.trade}</p>
             {future.cannotPay && <p className="universe-note">With $0 per month, there’s no money to redirect to the $600 bill.</p>}
             {future.payoffMonths !== null && <p className="universe-note">Bill paid in {months(future.payoffMonths).toLowerCase()}.</p>}
           </article>)}
         </div>
-        <p className="universe-caption">Each future starts with the same savings and uses your turning-point decision. The monthly amounts explore how much of your chosen extra savings goes to your goal.</p>
+        <p className="universe-caption">Each future starts with the same savings and uses your turning-point decision. The Builder uses your full chosen amount. The Balancer and Free Spirit explore putting less towards your goal.</p>
         <UniverseChart futures={futures} plan={plan}/>
         <details className="assumptions live-assumptions">
           <summary>Edit assumptions</summary>
