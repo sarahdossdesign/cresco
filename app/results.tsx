@@ -1,13 +1,12 @@
-import { useEffect, useState, type ReactNode } from 'react';
-import { ArrowRight } from 'lucide-react';
-import { calculate, expense, maxReturn, minReturn, type Decisions } from '../lib/calculate';
+import { useEffect, useState } from 'react';
+import { calculate, type Decisions } from '../lib/calculate';
 import { cad } from '../lib/format';
 import { paths } from '../lib/paths';
 
-const wholeCad = new Intl.NumberFormat('en-CA', {style:'currency',currency:'CAD',maximumFractionDigits:0});
-const months = (value: number | null) => value === null ? 'No timeline yet' : value === 0 ? 'Already reached' : `${value.toLocaleString('en-CA')} ${value === 1 ? 'month' : 'months'}`;
+export const wholeCad = new Intl.NumberFormat('en-CA', {style:'currency',currency:'CAD',maximumFractionDigits:0});
+export const months = (value: number | null) => value === null ? 'No timeline yet' : value === 0 ? 'Already reached' : `${value.toLocaleString('en-CA')} ${value === 1 ? 'month' : 'months'}`;
 
-function Counter({value}: {value:number}) {
+export function Counter({value}: {value:number}) {
   const [display, setDisplay] = useState(value);
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -58,29 +57,24 @@ function Timeline({original, chosen}: {original:number|null; chosen:number|null}
   </svg>;
 }
 
-export function Results({plan,onReturn,onEdit,children}: {
-  plan: Decisions; onReturn:(value:number)=>void; onEdit:(step:number)=>void; children:ReactNode;
-}) {
+export function Effect({plan}: {plan: Decisions}) {
   const result = calculate(plan);
-  const [returnInput, setReturnInput] = useState(String(plan.annualReturn));
   const path = paths[plan.path];
   const hasReturn = result.kind === 'portfolio';
-  const validReturn = /^-?\d+(\.\d{1,2})?$/.test(returnInput) && Number(returnInput) >= minReturn && Number(returnInput) <= maxReturn;
   const eventText = plan.event === 'emergency' ? 'Your separate emergency fund paid the $600 bill. It has $600 less and your goal plan is unchanged by the expense.' :
     plan.event === 'withdraw' ? 'The $600 bill came out of your goal savings before the first month.' :
     'You redirected monthly contributions to the bill until it was paid. Any money left in the final payment month went to your goal.';
   const impact = result.kind === 'portfolio'
     ? `At year ${plan.target}, the chosen plan would end at ${wholeCad.format(result.beforeEvent.balance)} without the bill.`
-    : `Without the bill, the chosen plan’s timeline would be ${months(result.beforeEvent).toLowerCase()}.`;
+    : result.beforeEvent === null ? "The chosen plan would still need a monthly contribution without the bill." : result.beforeEvent === 0 ? "Without the bill, your chosen plan would already have reached the goal." : `Without the bill, the chosen plan would take ${months(result.beforeEvent)}.`;
   const comparison = result.kind === 'portfolio'
     ? `Over ${plan.target} ${plan.target === 1 ? 'year' : 'years'}, with ${cad.format(result.chosenMonthly)} in planned monthly contributions and a hypothetical ${plan.annualReturn}% annual return.`
     : result.chosen === null ? 'This plan needs a monthly contribution to reach the target.' :
     result.chosen === 0 ? `Your goal savings already cover the ${cad.format(plan.target)} target.` :
     `To reach your ${cad.format(plan.target)} ${path.goalLabel.toLowerCase()} target after the turning point.`;
 
-  return <main className="shell results">
-    <p className="eyebrow"><span className="signal"/> PATH {path.number} / {path.name.toUpperCase()} / YOUR ENDING</p>
-    <h1 tabIndex={-1}>Meet future you.</h1>
+  return <section className="effect-reveal">
+    <h1 tabIndex={-1}>The Cresco effect.</h1>
     <div className="result-grid">
       <section className="effect">
         <p className="stat-label">THE CRESCO EFFECT</p>
@@ -108,29 +102,9 @@ export function Results({plan,onReturn,onEdit,children}: {
         <p>{hasReturn ? 'Compounding means each month’s change applies to the whole balance, including past gains or losses.' : plan.path === 'home' ? 'A down payment is one part of buying a home. Closing costs and ongoing expenses need their own room in the budget.' : 'A trip budget can include transport, accommodation and some extra room for surprises.'}</p>
       </section>
       <section>
-        <details className="assumptions">
-          <summary>Edit assumptions</summary>
-          <div className="return-control">
-            <button className="secondary" onClick={() => onEdit(0)}>{hasReturn ? 'Time horizon' : 'Savings target'}</button>
-            <button className="secondary" onClick={() => onEdit(1)}>Starting balance</button>
-            <button className="secondary" onClick={() => onEdit(2)}>Monthly savings</button>
-            <button className="secondary" onClick={() => onEdit(3)}>Your move</button>
-            <button className="secondary" onClick={() => onEdit(4)}>Turning point</button>
-          </div>
-          {hasReturn && <>
-            <form onSubmit={e => {e.preventDefault();if (validReturn) onReturn(Number(returnInput));}}>
-              <label className="field-label" htmlFor="annual-return">Hypothetical annual return (%)</label>
-              <div className="return-control">
-                <input id="annual-return" inputMode="decimal" value={returnInput} onChange={e => setReturnInput(e.target.value)}/>
-                <button type="submit" className="secondary" disabled={!validReturn}>Apply <ArrowRight size={15}/></button>
-              </div>
-            </form>
-            <div className="return-control">{[-5,0,5].map(value => <button key={value} className="secondary" onClick={() => {setReturnInput(String(value));onReturn(value);}}>{value}%</button>)}</div>
-          </>}
-        </details>
-        <p className="hint">Amounts are in Canadian dollars. The original plan uses your initial monthly amount and assumes no surprise bill. The chosen plan applies the bill at the start and adds contributions at month-end. {hasReturn ? 'Returns compound monthly at a constant hypothetical rate. Investments can lose value.' : 'Savings accumulate without investment growth.'} Projections are hypothetical and exclude taxes, fees and inflation.</p>
+        <h2>What went into it</h2>
+        <p>Amounts are in Canadian dollars. The original plan uses your initial monthly amount. The chosen plan applies the bill at the start and adds money at the end of each month. {hasReturn ? 'Returns compound monthly at a constant hypothetical rate. Investments can lose value.' : 'Savings accumulate without investment growth.'} Projections are hypothetical and exclude taxes, fees and inflation.</p>
       </section>
     </div>
-    {children}
-  </main>;
+  </section>;
 }

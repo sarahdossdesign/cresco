@@ -4,19 +4,19 @@ import { HeroArt, PathArt } from './art';
 
 export function Landing({onStart}: {onStart: () => void}) {
   return <main className="landing shell">
-    <div className="masthead"><span><Globe2 size={15}/> AN INTERACTIVE MONEY STORY</span><span>EST. 2 MIN <i/></span></div>
+    <div className="masthead"><span><Globe2 size={15}/> AN INTERACTIVE STORY</span><span>EST. 2 MIN <i/></span></div>
     <section className="hero">
       <div className="hero-copy">
-        <p className="eyebrow"><span className="signal"/> THE FINANCIAL ADVENTURE</p>
-        <h1>Your future<br className="desktop-break"/> isn’t written<br className="desktop-break"/> <em>yet.</em></h1>
-        <p className="lede">One life. Different choices. Endless possibilities. Discover where your money could take you.</p>
-        <button className="primary hero-cta" onClick={onStart}>Find your future <ArrowUpRight size={21}/></button>
+        <p className="eyebrow"><span className="signal"/> YOUR FINANCIAL MULTIVERSE</p>
+        <h1 tabIndex={-1}>Meet the lives<br className="desktop-break"/> you haven’t<br className="desktop-break"/> <em>lived yet.</em></h1>
+        <p className="lede">Explore your financial multiverse. Discover who you are, who you could become, and the little choices that connect the two.</p>
+        <button className="primary hero-cta" onClick={onStart}>Discover your future self <ArrowUpRight size={21}/></button>
       </div>
       <figure className="hero-figure">
         <HeroArt/>
         <figcaption className="figure-top"><span>FIG. 01</span><span>THE SHAPE OF POSSIBILITY</span></figcaption>
         <div className="figure-key" aria-hidden="true"><span>FREEDOM</span><span>HOME</span><span>EXPLORER</span></div>
-        <div className="figure-bottom"><GitBranch size={15}/> ONE LIFE. MANY FUTURES.</div>
+        <div className="figure-bottom"><GitBranch size={15}/> ONE LIFE. INFINITE POSSIBILITIES.</div>
       </figure>
     </section>
     <footer className="land-footer"><p><Asterisk size={21}/> No jargon. No judgment. Just possibilities.</p><button onClick={onStart}>EXPLORE THE PATHS <ArrowDown size={15}/></button></footer>

@@ -42,3 +42,32 @@ export function PathArt({path}: {path: Path}) {
     })}
   </svg>;
 }
+
+import type { Archetype, Universe } from '../lib/multiverse';
+
+export function IdentityArt({kind}: {kind: Archetype | Universe}) {
+  return <svg viewBox="0 0 360 250" className="identity-art" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.3">
+    <path d="M25 125H335M180 18V232" strokeDasharray="3 6" opacity=".3"/>
+    <circle cx="180" cy="125" r="103" opacity=".23"/>
+    {Array.from({length: 16}, (_, i) => {
+      switch (kind) {
+        case 'builder':
+        case 'architect':
+          return <path key={i} d={`M${34+i*5} ${205-i*3}h${49+i*2}v-${22+i*2}h${51+i}v-${25+i*2}h${51+i}v-${35+i*2}h${63-i*2}`} transform={kind === 'architect' ? 'rotate(-13 180 125)' : undefined}/>;
+        case 'balancer':
+          return <g key={i}><ellipse cx={126+i*2.8} cy="125" rx={82-i*2.8} ry={82-i*2.8}/><ellipse cx={234-i*2.8} cy="125" rx={82-i*2.8} ry={82-i*2.8}/></g>;
+        case 'free':
+        case 'explorer':
+          return <path key={i} d={`M${29+i*4} ${164+i*2} C${80+i*6} ${16+i*5} ${123+i*5} ${35+i*5} ${194+i*2} ${113+i*4} S${273+i*3} ${220-i*6} ${327-i} ${139-i*5}`} transform={kind === 'explorer' ? 'rotate(-13 180 125)' : undefined}/>;
+        case 'strategist':
+          return <ellipse key={i} cx="180" cy="125" rx={143-i*5} ry={35+i*2.4} transform={`rotate(${i*12} 180 125)`}/>;
+        case 'guardian':
+          return <path key={i} d={`M180 ${16+i*5} L${294-i*6} ${62+i*3} Q${285-i*5} ${183-i*2} 180 ${234-i*6} Q${75+i*5} ${183-i*2} ${66+i*6} ${62+i*3} Z`}/>;
+        case 'dreamer':
+          return <path key={i} d={`M180 ${8+i*6} Q${188+i*2} ${115-i*2} ${326-i*8} 125 Q${188+i*2} ${135+i*2} 180 ${242-i*6} Q${172-i*2} ${135+i*2} ${34+i*8} 125 Q${172-i*2} ${115-i*2} 180 ${8+i*6}Z`}/>;
+        case 'alchemist':
+          return <rect key={i} x={105+i*3} y={50+i*3} width={150-i*6} height={150-i*6} transform={`rotate(${i*13} 180 125)`}/>;
+      }
+    })}
+  </svg>;
+}

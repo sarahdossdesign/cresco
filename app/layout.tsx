@@ -5,7 +5,7 @@ import './globals.css';
 
 export const metadata: Metadata = {
   title: 'Cresco — Grow into your future',
-  description: 'One life. Different choices. Endless possibilities. Discover where your money could take you.',
+  description: 'Explore your financial multiverse. Discover who you are, who you could become, and the little choices that connect the two.',
 };
 
 export default function Layout({children}: {children: React.ReactNode}) {

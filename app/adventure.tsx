@@ -6,7 +6,7 @@ import { paths, type Path } from '../lib/paths';
 import { expense, feasible, maxMoney, validateDecisions, type Decisions, type EventChoice } from '../lib/calculate';
 import { Landing, SelectPath } from './landing';
 import { PathArt } from './art';
-import { Results } from './results';
+import { Reveal } from './reveal';
 
 import { cad } from "../lib/format";
 const chapterNames = ['Your starting point', 'Make your move', 'The turning point'];
@@ -121,7 +121,7 @@ export function Adventure() {
     setSaving(true);
     setSaveError('');
     try {
-      const response = await fetch('/api/adventures', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(plan)});
+      const response = await fetch('/api/adventures', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({action:'save', plan})});
       const data = await response.json();
       if (!response.ok) throw new Error(data.error);
       setSaved(data.id);
@@ -132,8 +132,8 @@ export function Adventure() {
     }
   }
 
-  const headings = [freedom ? 'How far into the future?', 'What are you saving towards?', 'What have you already put aside?', 'What can you set aside each month?', 'What small change could you comfortably make?', 'Life happens.'];
-  const descriptions = [freedom ? 'Choose how many years you’d like to explore.' : path === 'home' ? 'Pick a down payment target for a place of your own.' : 'Imagine the trip you want to take. How much would you need?', 'Start with any money you’ve already earmarked for this goal. Zero is a fine starting point.', 'Think about what feels comfortable after essentials like rent, groceries and bills.', 'A little extra can change the story. Choose an amount that fits your life.', 'An unexpected $600 bill arrives right at the start of your plan. How would you cover it?'];
+  const headings = ['How far into the future?', 'What are you saving towards?', 'What have you already put aside?', 'What can you set aside each month?', 'What small change could you comfortably make?', 'Life happens.'];
+  const descriptions = ['Choose how many years you’d like to explore.', path === 'home' ? 'Pick a down payment target for a place of your own.' : 'Imagine the trip you want to take. How much would you need?', 'Start with any money you’ve already earmarked for this goal. Zero is a fine starting point.', 'Think about what feels comfortable after essentials like rent, groceries and bills.', 'A little extra can change the story. Choose an amount that fits your life.', 'An unexpected $600 bill arrives right at the start of your plan. How would you cover it?'];
   const heading = step === 0 ? headings[freedom ? 0 : 1] : headings[step + 1];
   const description = step === 0 ? descriptions[freedom ? 0 : 1] : descriptions[step + 1];
 
@@ -188,12 +188,18 @@ export function Adventure() {
         <button className="primary" disabled={!valid} type="submit">{step === 4 ? 'Meet future you' : 'Continue'} <ArrowRight size={19}/></button>
       </form>
     </main>}
-    {screen === 'results' && plan && <Results plan={plan} onReturn={value => {setAnnualReturn(value);setSaved('');setSaveError('');}} onEdit={edit}>
+    {screen === 'results' && plan && <Reveal plan={plan} onAssumption={(key,value) => {
+      if (key === 'annualReturn') setAnnualReturn(value);
+      if (key === 'target') setTarget(String(value));
+      if (key === 'initial') setInitial(String(value));
+      setSaved('');
+      setSaveError('');
+    }} onEdit={edit}>
       <div className="result-actions">
         <button className="primary" onClick={save} disabled={saving || Boolean(saved)}>{saving ? 'Saving…' : saved ? 'Future saved' : 'Save my future'} <Bookmark size={17}/></button>
         <button className="secondary" disabled={saving} onClick={() => setScreen('paths')}>Explore another path <ArrowUpRight size={17}/></button>
       </div>
       <p className="status" role="status">{saved ? `Saved. Your adventure ID is ${saved}.` : saveError}</p>
-    </Results>}
+    </Reveal>}
   </div>;
 }
