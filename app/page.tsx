@@ -1,5 +1,5 @@
-import { Adventure } from './adventure';
+import { Companion } from './companion';
 
 export default function Page() {
-  return <Adventure/>;
+  return <Companion/>;
 }

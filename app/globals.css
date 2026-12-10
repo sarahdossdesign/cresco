@@ -166,3 +166,119 @@ input[type=range]{width:100%;accent-color:var(--accent);margin-top:20px}
 .hero h1{line-height:.92}
 @media(prefers-reduced-motion:reduce){*{animation-delay:0ms!important}}
 @media(max-width:360px){.identity-reveal h1{font-size:clamp(46px,14vw,57px)}.share-action{margin-left:0}}
+
+.companion-head nav{display:flex;align-items:center;gap:clamp(14px,3vw,44px);color:var(--muted);font-size:14px;font-weight:650}
+.companion-head nav a{padding:10px 0;border-bottom:1px solid transparent;white-space:nowrap}
+.companion-head nav a:hover,.companion-head nav a[aria-current]{color:var(--lime);border-color:var(--lime)}
+.demo-toggle{display:flex;align-items:center;gap:8px;border:1px solid var(--line);padding:10px 13px;font-size:13px;white-space:nowrap}
+.demo-toggle:hover{border-color:var(--lime)}
+.mode-banner,.storage-notice{display:flex;align-items:center;gap:8px;margin-top:13px;padding:10px 14px;background:#b69cff;color:#101010;font-size:13px;font-weight:650}
+.storage-notice{background:#f9d76d}
+.companion-landing{padding-top:26px}
+.companion-landing .hero{min-height:clamp(450px,65svh,685px)}
+.companion-landing h1{font-size:clamp(56px,8.35vw,132px)}
+.landing-actions{display:flex;flex-wrap:wrap;gap:15px 19px;margin-top:25px;align-items:center}
+.landing-note{color:var(--muted);margin-block:16px;font-size:13px}
+.privacy-footer{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:20px 0;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.privacy-footer p{display:flex;align-items:center;gap:9px}
+.privacy-footer p svg{flex:none;color:var(--lime)}
+.simulation-banner{color:var(--muted);margin-top:18px;font-size:13px}
+.story-note{padding:12px 14px;margin:10px 0 16px;border-left:2px solid var(--accent);background:#202020;color:var(--paper);font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+.planner{padding:34px 0 43px;animation:enter .28s both}
+.planner-heading{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:24px}
+.planner-heading h1{font-size:clamp(62px,9vw,145px);margin:12px 0 11px}
+.planner-heading p:not(.eyebrow){color:var(--muted);max-width:50ch;line-height:1.45}
+.planner-heading .primary{flex:none}
+.planner-totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--line);margin-bottom:19px}
+.planner-totals>div{padding:14px clamp(10px,2.5vw,28px);border-right:1px solid var(--line)}
+.planner-totals>div:first-child{padding-left:0}
+.planner-totals>div:last-child{border:0;color:var(--lime)}
+.planner-totals span,.funding-outcome span{display:block;font-size:10px;letter-spacing:.095em;font-weight:700}
+.planner-totals strong,.funding-outcome strong{display:block;font:650 clamp(23px,4vw,54px)/1.04 var(--display);letter-spacing:-.065em;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;margin-top:5px}
+.wishlist-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:start}
+.wish-card{border:1px solid var(--line);background:#171717;min-width:0}
+.wish-cover{display:block;width:100%;text-align:left}
+.wish-art{height:clamp(135px,17vw,260px);background:var(--wish-colour);color:#101010;position:relative;overflow:hidden;display:grid;place-items:center;isolation:isolate}
+.wish-art .identity-art{position:absolute;inset:5% 0;width:100%;height:90%;transition:transform .22s}
+.wish-cover:hover .identity-art{transform:scale(1.09)}
+.wish-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wish-art span{position:absolute;left:11px;top:11px;background:#101010;color:#f5f5f0;font-size:10px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;padding:4px 7px}
+.wish-body{padding:12px}
+.wish-title{display:flex;justify-content:space-between;align-items:baseline;gap:7px;margin-bottom:8px}
+.wish-title h2{font-size:clamp(20px,2.3vw,34px);overflow-wrap:anywhere}
+.wish-title strong{font-size:13px;color:var(--lime);font-variant-numeric:tabular-nums}
+.wish-card progress{display:block;width:100%;height:4px;appearance:none;border:0;background:#393932}
+.wish-card progress::-webkit-progress-bar{background:#393932}
+.wish-card progress::-webkit-progress-value{background:var(--lime);transition:width .22s}
+.wish-card progress::-moz-progress-bar{background:var(--lime)}
+.wish-status{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--muted);margin:8px 0}
+.wish-actions{display:flex;flex-wrap:wrap;gap:7px 13px;align-items:center;color:var(--paper);font-size:12px;font-weight:650}
+.wish-actions button,.wish-actions a{display:inline-flex;align-items:center;gap:3px}
+.wish-actions button:hover,.wish-actions a:hover{color:var(--lime)}
+.planner-empty{display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:18px;gap:24px;background:#202020}
+.planner-empty svg{height:200px;color:var(--lime)}
+.planner-empty h2,.money-actual h2,.today-next h2{font-size:clamp(35px,5vw,66px)}
+.planner-empty p,.today-next p{margin:9px 0 14px;color:var(--muted)}
+.planner-budget-link{margin-top:17px}
+.funding{margin-top:32px;background:#191b12;border:1px solid #343828;padding:clamp(15px,3vw,35px)}
+.funding-head{display:flex;align-items:end;justify-content:space-between;gap:13px;margin-bottom:19px}
+.funding-head h2{font-size:clamp(35px,6vw,80px);margin-top:8px}
+.funding-outcome{color:var(--lime)}
+.funding-grid{display:grid;grid-template-columns:.7fr 1.3fr;gap:clamp(20px,5vw,85px)}
+.funding-control{min-width:0;padding:13px 0}
+.funding-control label{font-size:13px;font-weight:650}
+.funding-control output{display:block;font:650 clamp(30px,5vw,64px)/1 var(--display);letter-spacing:-.07em;color:var(--lime);overflow-wrap:anywhere}
+.funding-control p{font-size:13px;color:var(--muted);margin-top:13px;line-height:1.5}
+.funding-list{margin:0;padding:0;list-style:none}
+.funding-list li{position:relative;display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:12px;align-items:center;border-bottom:1px solid #343828;padding:9px 0}
+.funding-list li:not(:last-child):before{content:"";position:absolute;top:50%;bottom:-50%;left:14px;border-left:1px dashed #d5ff3f80}
+.funding-node{z-index:1;display:grid;place-items:center;aspect-ratio:1;border:1px solid var(--lime);background:#191b12;border-radius:50%;color:var(--lime);font-size:10px;font-weight:700}
+.funding-list li strong,.funding-list li div span{display:block;overflow-wrap:anywhere}
+.funding-list li div span{font-size:12px;color:var(--muted)}
+.funding-warning,.funding-list li div .funding-warning,.funding-control .funding-warning{color:#ff9c7e;font-size:13px}
+.priority-controls{display:flex;gap:5px}
+.icon-button{display:inline-grid;place-items:center;min-width:36px;min-height:36px;border:1px solid #58584f}
+.icon-button:hover:not(:disabled){border-color:var(--lime);color:var(--lime)}
+.icon-button:disabled{opacity:.35}
+.planner-dialog{background:#191919;color:var(--paper);border:1px solid #53534c;padding:clamp(17px,4vw,30px);width:min(590px,calc(100% - 26px));max-height:calc(100dvh - 30px);overflow:auto;inset:0;margin:auto}
+.planner-dialog::backdrop{background:#060606ca}
+.planner-dialog>header{display:flex;justify-content:space-between;align-items:start;gap:12px;margin-bottom:16px}
+.planner-dialog h2{font-size:clamp(34px,6vw,53px)}
+.planner-dialog p{line-height:1.45}
+.planner-form,.form-grid{display:grid;gap:12px}
+.form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.planner-field{display:grid;gap:4px;min-width:0;font-size:13px;color:var(--muted)}
+.planner-field input,.planner-field select{color:var(--paper);background:#111;border:1px solid #4e4e49;min-height:41px;width:100%;min-width:0;padding:6px 8px;color-scheme:dark}
+.planner-field select{appearance:auto}
+.planner-form>.primary{justify-self:start}
+.planner-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:11px}
+.buy-name{font:650 25px/1.1 var(--display);color:var(--lime)}
+.buy-stats{display:grid;gap:7px;margin:13px 0}
+.buy-stats div,.buy-impact li{display:flex;gap:9px;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line)}
+.buy-stats dd{font-weight:700}
+.buy-impact{margin:12px 0;font-size:13px}
+.buy-impact h3{font:650 22px/1.1 var(--display)}
+.buy-impact li span{text-align:right;color:var(--muted)}
+.money-layout,.today-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.money-plan,.today-feature{background:var(--lime);color:#101010;padding:clamp(18px,4vw,43px);overflow:hidden}
+.money-plan h2,.today-feature h2{font-size:clamp(49px,8vw,107px);margin:12px 0;overflow-wrap:anywhere}
+.money-plan dl{margin:15px 0}
+.money-plan dl div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #10101048}
+.money-plan dd{font-weight:700}
+.money-plan .secondary,.today-feature .secondary{border-color:#10101085}
+.money-plan .secondary:hover,.today-feature .secondary:hover{background:#101010;color:var(--lime)}
+.money-actual{padding:clamp(16px,3vw,34px);border:1px solid var(--line)}
+.money-actual h2{margin:8px 0 15px}
+.actual-head{display:flex;justify-content:space-between;gap:14px;align-items:end}
+.actual-head strong{font:650 33px/1 var(--display)}
+.expense-list{margin:15px 0}
+.expense-list li{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.expense-list p,.expense-empty{color:var(--muted);font-size:13px}
+.expense-empty{margin:16px 0}
+.today-feature .identity-art{max-height:185px;margin:12px 0}
+.today-line{display:flex;justify-content:space-between;gap:10px;padding:14px 12px;border-bottom:1px solid var(--line)}
+.today-line strong{color:var(--lime)}
+.today-next{padding:17px 12px}
+.today-next .eyebrow{color:var(--lime)}
+@media(max-width:1040px){.wishlist-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:730px){.companion-head{height:auto}.companion-head .shell{display:grid;grid-template-columns:1fr auto;gap:5px;padding-top:13px}.companion-head nav{grid-row:2;grid-column:1/-1;justify-content:space-between;font-size:13px;gap:5px}.companion-head nav a{padding:8px 0}.demo-toggle{padding:6px 8px}.companion-landing .hero{min-height:0}.companion-landing .hero-copy{padding-top:21px}.companion-landing h1{font-size:clamp(54px,10.5vw,83px)}.companion-landing{padding-top:12px}.landing-actions{margin-top:18px}.privacy-footer{align-items:start;font-size:11px}.privacy-footer button{min-width:71px}.wishlist-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.wish-body{padding:8px}.wish-title{flex-wrap:wrap}.wish-art{height:135px}.planner-heading{align-items:start;flex-direction:column}.planner-heading h1{font-size:clamp(58px,14vw,96px)}.planner{padding-top:23px}.funding-grid,.money-layout,.today-grid{grid-template-columns:1fr}.funding-head{align-items:start;flex-direction:column}.funding-grid{gap:2px}.planner-empty{grid-template-columns:1fr;gap:8px}.planner-empty svg{height:115px}.companion-head nav a[aria-current]{border-bottom-width:2px}}

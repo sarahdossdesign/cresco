@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from 
 import { ArrowLeft, ArrowRight, ArrowUpRight, Bookmark } from 'lucide-react';
 import { paths, type Path } from '../lib/paths';
 import { expense, feasible, maxMoney, validateDecisions, type Decisions, type EventChoice } from '../lib/calculate';
-import { Landing, SelectPath } from './landing';
+import { SelectPath } from './landing';
 import { PathArt } from './art';
 import { Reveal } from './reveal';
 
@@ -43,8 +43,8 @@ function NumberControl({label, value, onChange, min, max, sliderMax, unit = '$',
   </div>;
 }
 
-export function Adventure() {
-  const [screen, setScreen] = useState<'landing'|'paths'|'story'|'results'>('landing');
+export function Adventure({wish}:{wish?:string}) {
+  const [screen, setScreen] = useState<'paths'|'story'|'results'>('paths');
   const [path, setPath] = useState<Path>('freedom');
   const [step, setStep] = useState(0);
   const [target, setTarget] = useState('20');
@@ -132,8 +132,8 @@ export function Adventure() {
     }
   }
 
-  const headings = ['How far into the future?', 'What are you saving towards?', 'What have you already put aside?', 'What can you set aside each month?', 'What small change could you comfortably make?', 'Life happens.'];
-  const descriptions = ['Choose how many years you’d like to explore.', path === 'home' ? 'Pick a down payment target for a place of your own.' : 'Imagine the trip you want to take. How much would you need?', 'Start with any money you’ve already earmarked for this goal. Zero is a fine starting point.', 'Think about what feels comfortable after essentials like rent, groceries and bills.', 'A little extra can change the story. Choose an amount that fits your life.', 'An unexpected $600 bill arrives right at the start of your plan. How would you cover it?'];
+  const headings = ['How far into the future?', 'What are you saving towards?', 'What have you already put aside?', 'What can you set aside each month?', 'What small change could you comfortably make?', 'The $600 plot twist.'];
+  const descriptions = ['Choose how many years you’d like to explore.', path === 'home' ? 'Pick a down payment target for a place of your own.' : 'Imagine the trip you want to take. How much would you need?', 'Start with any money you’ve already earmarked for this goal. Zero is a fine starting point.', 'Think about what feels comfortable after essentials like rent, groceries and bills.', 'A little extra can change the story. Choose an amount that fits your life.', 'Your phone takes a dive into the sink. Repair and replacement will cost $600, right as your plan begins. How would you cover it?'];
   const heading = step === 0 ? headings[freedom ? 0 : 1] : headings[step + 1];
   const description = step === 0 ? descriptions[freedom ? 0 : 1] : descriptions[step + 1];
 
@@ -144,12 +144,7 @@ export function Adventure() {
   }
 
   return <div ref={root} style={{'--accent':screen === 'story' || screen === 'results' ? selected.accent : '#D5FF3F'} as CSSProperties}>
-    <header className="site-head"><div className="shell">
-      <button className="wordmark" onClick={() => setScreen('landing')} aria-label="Cresco home">cresco<span>.</span></button>
-      <span className="tagline"><span>✳</span>Grow into your future.</span>
-    </div></header>
-    {screen === 'landing' && <Landing onStart={() => setScreen('paths')}/>}
-    {screen === 'paths' && <SelectPath onSelect={select}/>}
+    {screen === 'paths' && <><p className="shell simulation-banner">Fictional simulation · Your real planner stays separate.</p><SelectPath onSelect={select}/></>}
     {screen === 'story' && <main className="shell story">
       <aside className="story-aside">
         <button className="back" onClick={() => step === 0 ? setScreen('paths') : setStep(step - 1)}><ArrowLeft size={17}/> {step === 0 ? 'All paths' : 'Back'}</button>
@@ -163,6 +158,7 @@ export function Adventure() {
         <p className="eyebrow">STEP {String(step + 1).padStart(2,'0')} / 05</p>
         <h1 tabIndex={-1}>{heading}</h1>
         <p className="lede">{description}</p>
+        {step === 0 && wish && <p className="story-note">Picture a future with room for something on your wishlist, like “{wish}”. This story uses the numbers you enter here.</p>}
         {step === 0 && <NumberControl label={freedom ? 'Time horizon in years' : selected.goalLabel + ' target in CAD'} unit={freedom ? 'years' : '$'} value={target} onChange={setTarget} min={1} max={freedom ? 50 : maxMoney} sliderMax={freedom ? 50 : path === 'home' ? 100000 : 15000}/>}
         {step === 1 && <NumberControl label="Already saved in CAD" value={initial} onChange={setInitial} min={0} max={maxMoney} sliderMax={10000}/>}
         {step === 2 && <NumberControl label="Monthly contribution in CAD" value={monthly} onChange={value => {setMonthly(value);setAffordable(false);}} min={0} max={maxMoney} sliderMax={2000}/>}
@@ -171,6 +167,7 @@ export function Adventure() {
             {moves.map(item => <label className="option" key={item.id}><input type="radio" name="move" value={item.id} checked={move === item.id} onChange={() => {setMove(item.id);setAffordable(false);}}/><span><strong>{item.title}</strong><small>{item.description}</small></span><span className="option-cost">{item.id === 'custom' ? 'Custom' : '+' + cad.format(Number(item.id))}</span></label>)}
           </fieldset>
           {move === 'custom' && <NumberControl label="Extra per month in CAD" value={custom} onChange={value => {setCustom(value);setAffordable(false);}} min={0} max={maxMoney} sliderMax={500} slider={false}/>}
+          {numeric(extra,0,maxMoney) && <p className="story-note">In this version of the story, {cad.format(totalMonthly)} goes towards your goal each month.</p>}
           {Number(extra) > 0 && <label className="check"><input type="checkbox" checked={affordable} onChange={e => setAffordable(e.target.checked)}/> I’m comfortable setting aside {cad.format(totalMonthly)} per month.</label>}
         </>}
         {step === 4 && <>
@@ -181,6 +178,7 @@ export function Adventure() {
               return <label className="option" key={item.id}><input type="radio" name="event" value={item.id} disabled={!enabled} checked={enabled && event === item.id} onChange={() => setEvent(item.id)}/><span><strong>{item.title}</strong><small>{eventDescription(item.id)}</small></span></label>;
             })}
           </fieldset>
+          {event && feasible(event,Number(initial),totalMonthly,emergencyAvailable) && <p className="story-note">{event === 'emergency' ? 'Your goal stays on course. Your backup fund is $600 lighter.' : event === 'withdraw' ? `Your goal balance starts at ${cad.format(Number(initial)-expense)} after the repair.` : `Your goal contributions help cover the repair for ${Math.ceil(expense / totalMonthly)} month(s).`}</p>}
           {!events.some(item => feasible(item.id, Number(initial), totalMonthly, emergencyAvailable)) && <p className="hint">There’s no way to cover the bill with these answers. You can go back and explore a different monthly contribution.</p>}
         </>}
         {step < 3 && !valid && <p className="hint" role="status">{freedom && step === 0 ? 'Enter a whole number from 1 to 50.' : `Enter an amount between ${step === 0 ? '$1' : '$0'} and $1,000,000 with at most two decimal places.`}</p>}

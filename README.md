@@ -1,6 +1,14 @@
 # Cresco
 
-**Grow into your future.** Cresco is an interactive financial multiverse. Choose Freedom, Home or Explorer, make a few everyday decisions, and see three possible futures and a money archetype.
+**Dream it. Plan it. Live it.** Cresco is an intentional spending companion for planning what you want to buy or experience.
+
+- **Today** shows your planned discretionary money, actual spending and next wish.
+- **My Money** keeps a monthly budget and a separate expense log.
+- **Wishlist** tracks prices, assigned savings and target dates. Reorder wishes or adjust the monthly contribution to see when each wish could be funded. **Before you buy** previews timing changes and offers to record or link an expense when you mark an item as purchased.
+- **Multiverse** lets you play through fictional financial turning points, compare outcomes and reveal a money archetype.
+- **Try demo** opens a separate fictional profile with a $4,500 take-home income, $1,000 in monthly discretionary money and four sample wishes.
+
+Built with Next.js, React, TypeScript, Tailwind CSS, SVG, Supabase Postgres and Vercel. Budget, expenses and wishlist data stay in local storage on the current browser. Use **Clear planner data** in the footer to remove them. The demo uses its own local storage record.
 
 ## Run Cresco on your computer
 
@@ -33,3 +41,9 @@
 ## Saving and sharing
 
 The API validates choices and calculates the ending on the server. Supabase stores the growth path, archetype, broad decision and ending summaries, and creation time. Exact balances, contributions and targets stay out of saved records. Clicking **Share my archetype** creates a random link that displays only the archetype and growth path. Anyone with that link can view it. The download places the same public details on a 1080 × 1920 PNG.
+
+## How wishlist funding works
+
+Cresco subtracts planned expenses, savings commitments and investments from monthly income. It uses the remaining discretionary money as the maximum monthly wishlist contribution. Starting one month from today, each contribution funds open wishes in priority order and carries any unused amount to the next wish. Existing allocations reduce individual funding gaps. Purchased items come out of the timeline. Actual spending remains in the separate expense log.
+
+Before You Buy uses the item's allocated savings first. It then draws any remaining purchase cost from discretionary money, using money outside the wishlist contribution before drawing down the first contribution. The preview keeps your planner records as they are.

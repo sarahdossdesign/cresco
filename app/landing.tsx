@@ -1,25 +1,26 @@
-import { ArrowDown, ArrowRight, ArrowUpRight, Asterisk, GitBranch, Globe2 } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, GitBranch } from 'lucide-react';
 import { paths, type Path } from '../lib/paths';
 import { HeroArt, PathArt } from './art';
 
-export function Landing({onStart}: {onStart: () => void}) {
-  return <main className="landing shell">
-    <div className="masthead"><span><Globe2 size={15}/> AN INTERACTIVE STORY</span><span>EST. 2 MIN <i/></span></div>
+export function Landing({onStart,onExplore}: {onStart: () => void;onExplore:()=>void}) {
+  return <main className="landing shell companion-landing">
     <section className="hero">
       <div className="hero-copy">
-        <p className="eyebrow"><span className="signal"/> YOUR FINANCIAL MULTIVERSE</p>
-        <h1 tabIndex={-1}>Meet the lives<br className="desktop-break"/> you haven’t<br className="desktop-break"/> <em>lived yet.</em></h1>
-        <p className="lede">Explore your financial multiverse. Discover who you are, who you could become, and the little choices that connect the two.</p>
-        <button className="primary hero-cta" onClick={onStart}>Discover your future self <ArrowUpRight size={21}/></button>
+        <p className="eyebrow"><span className="signal"/> DREAM IT. PLAN IT. LIVE IT.</p>
+        <h1 tabIndex={-1}>A wishlist<br/> for your <em>life.</em></h1>
+        <p className="lede">Everything you want. Everything you’re working towards. Every possibility in between.</p>
+        <div className="landing-actions">
+          <button className="primary" onClick={onStart}>Start building your future <ArrowUpRight size={20}/></button>
+          <button className="text-button" onClick={onExplore}>Explore the multiverse <ArrowUpRight size={16}/></button>
+        </div>
       </div>
       <figure className="hero-figure">
         <HeroArt/>
         <figcaption className="figure-top"><span>FIG. 01</span><span>THE SHAPE OF POSSIBILITY</span></figcaption>
-        <div className="figure-key" aria-hidden="true"><span>FREEDOM</span><span>HOME</span><span>EXPLORER</span></div>
         <div className="figure-bottom"><GitBranch size={15}/> ONE LIFE. INFINITE POSSIBILITIES.</div>
       </figure>
     </section>
-    <footer className="land-footer"><p><Asterisk size={21}/> No jargon. No judgment. Just possibilities.</p><button onClick={onStart}>EXPLORE THE PATHS <ArrowDown size={15}/></button></footer>
+    <p className="landing-note">Make room for the life you actually want.</p>
   </main>;
 }
 
